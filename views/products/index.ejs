@@ -1,0 +1,23 @@
+<div class="card">
+  <h2 style="margin:0 0 12px">Daftar Produk</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nama</th>
+        <th>Harga</th>
+        <th>Stok</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% products.forEach(p => { %>
+        <tr>
+          <td><%= p.id %></td>
+          <td><%= p.name %></td>
+          <td>Rp <%= p.price.toLocaleString('id-ID') %></td>
+          <td><%= p.stock %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

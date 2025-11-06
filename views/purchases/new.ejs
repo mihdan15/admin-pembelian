@@ -1,0 +1,33 @@
+<div class="card">
+  <h2 style="margin-top:0">Input Pembelian</h2>
+  <% if(error){ %>
+    <div class="alert" style="margin-bottom:12px;"><%= error %></div>
+  <% } %>
+  <form action="/purchases" method="POST">
+    <div class="form-row">
+      <div>
+        <label>Produk</label>
+        <select name="product_id" required>
+          <option value="">Pilih produk…</option>
+          <% products.forEach(p => { %>
+            <option value="<%= p.id %>" <%= String(form.product_id)===String(p.id)?'selected':'' %>>
+              <%= p.name %> — Rp <%= p.price.toLocaleString('id-ID') %> (stok: <%= p.stock %>)
+            </option>
+          <% }) %>
+        </select>
+      </div>
+      <div>
+        <label>Qty</label>
+        <input class="input" type="number" name="quantity" min="1" value="<%= form.quantity || 1 %>" required />
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <label>Nama Pembeli (opsional)</label>
+      <input class="input" type="text" name="buyer" value="<%= form.buyer || '' %>" placeholder="Nama pelanggan" />
+    </div>
+    <div style="margin-top:16px; display:flex; gap:12px;">
+      <button type="submit" class="btn btn-primary">Simpan</button>
+      <a class="btn btn-ghost" href="/purchases">Batal</a>
+    </div>
+  </form>
+</div>

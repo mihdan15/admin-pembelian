@@ -1,0 +1,45 @@
+<div class="card">
+  <h2 style="margin:0 0 12px">Daftar Pembelian</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Waktu</th>
+        <th>Produk</th>
+        <th>Qty</th>
+        <th>Total</th>
+        <th>Pembeli</th>
+        <th>Status</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% purchases.forEach(p => { %>
+        <tr>
+          <td>#<%= p.id %></td>
+          <td><%= p.created_at %></td>
+          <td><%= p.product_name %></td>
+          <td><%= p.quantity %></td>
+          <td>Rp <%= p.total_price.toLocaleString('id-ID') %></td>
+          <td><%= p.buyer || '-' %></td>
+          <td>
+            <% if(p.status==='PAID'){ %>
+              <span class="badge badge-paid">PAID</span>
+            <% } else { %>
+              <span class="badge badge-cancel">CANCELED</span>
+            <% } %>
+          </td>
+          <td>
+            <% if(p.status==='PAID'){ %>
+              <form action="/purchases/<%= p.id %>/cancel" method="POST" onsubmit="return confirm('Batalkan pembelian #<%= p.id %>?');">
+                <button class="btn btn-danger" type="submit">Cancel</button>
+              </form>
+            <% } else { %>
+              <span class="small">—</span>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

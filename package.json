@@ -1,0 +1,19 @@
+{
+  "name": "admin-pembelian",
+  "version": "1.0.0",
+  "description": "Sistem sederhana admin page untuk input & cancel pembelian",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node app.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-ejs-layouts": "^2.5.1",
+    "method-override": "^3.0.0",
+    "sqlite3": "^5.1.7"
+  }
+}

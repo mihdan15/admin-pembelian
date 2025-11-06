@@ -1,0 +1,19 @@
+<div class="grid grid-3">
+  <div class="card">
+    <div class="small">Produk</div>
+    <h2 style="margin:8px 0; font-size:32px"><%= stats.product_count %></h2>
+    <div class="small">Jumlah produk terdaftar</div>
+  </div>
+  <div class="card">
+    <div class="small">Total Stok</div>
+    <h2 style="margin:8px 0; font-size:32px"><%= stats.total_stock %></h2>
+    <div class="small">Akumulasi semua stok</div>
+  </div>
+  <div class="card">
+    <div class="small">Transaksi</div>
+    <div style="display:flex; gap:12px; align-items:center; margin-top:8px;">
+      <span class="badge badge-paid">PAID: <%= stats.paid_count %></span>
+      <span class="badge badge-cancel">CANCELED: <%= stats.canceled_count %></span>
+    </div>
+  </div>
+</div>
